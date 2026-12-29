@@ -29,8 +29,8 @@ def dashboard_layout():
             data_manager_layout(),
             html.Div([
                 html.Div([
-                    html.Button("☰  Plots", id="toggle-plots-sidebar", n_clicks=0,
-                                className="plots-sidebar-toggle", title="Show or hide plot manager"),
+                    html.Button("+", id="toggle-plots-sidebar", n_clicks=0,
+                                className="plots-sidebar-toggle", title="Show or hide plot manager", **{"aria-label": "Manage plots"}),
                     html.Div(id="main-plot-area", children=[create_home_panel()], className="main-plot-area"),
                 ], className="plots-workspace"),
                 html.Aside([
