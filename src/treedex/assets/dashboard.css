@@ -1135,3 +1135,17 @@
 .data-manager .overview-stat__show:disabled { opacity:.5; cursor:default; }
 
 /* Show/Hide sets the shared button palette locally through its state. */
+
+/* Dynamic plot workspace */
+#main-plot-area { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:48px; gap:8px; align-content:start; overflow:auto; scroll-snap-type:none; padding:4px 8px 12px 4px; }
+#main-plot-area > .dashboard-empty-state { grid-column:1/-1; grid-row:1/span 8; }
+#main-plot-area > .managed-plot-card { position:relative; min-width:0; width:100%; height:100%; grid-column:span 12; grid-row:span 8; box-sizing:border-box; }
+.managed-plot-heading { cursor:grab; touch-action:none; user-select:none; background:var(--control-surface); }
+.plot-resize-handle { position:absolute; right:0; bottom:0; width:20px; height:20px; cursor:nwse-resize; touch-action:none; z-index:5; background:linear-gradient(135deg,transparent 50%,var(--control-accent) 51%,var(--control-accent) 58%,transparent 59%,transparent 68%,var(--control-accent) 69%,var(--control-accent) 76%,transparent 77%); }
+.managed-plot-card.is-moving { outline:2px solid var(--control-accent); }
+.plots-sidebar { position:absolute; top:0; right:0; bottom:0; z-index:30; width:min(270px,100%); box-shadow:-8px 0 24px var(--control-shadow); transition:transform .2s ease,visibility .2s; }
+.plots-sidebar.is-closed { width:min(270px,100%); transform:translateX(105%); visibility:hidden; pointer-events:none; }
+.plots-sidebar-toggle { position:fixed; right:0; top:45%; z-index:40; width:32px; height:54px; margin:0; padding:0; border-radius:9px 0 0 9px; font-size:24px; opacity:0; pointer-events:none; transition:opacity .15s; }
+.plots-sidebar-toggle.edge-visible,.plots-sidebar-toggle:focus-visible { opacity:1; pointer-events:auto; }
+.plots-layout:has(.plots-sidebar:not(.is-closed)) .plots-sidebar-toggle { opacity:0; pointer-events:none; }
+@media (hover:none) { .plots-sidebar-toggle { opacity:1; pointer-events:auto; } }
