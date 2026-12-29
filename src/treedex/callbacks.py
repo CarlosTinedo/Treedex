@@ -656,13 +656,14 @@ def register_callbacks(app, df_table, df_scatter):
             cards.append(html.Div([
                 html.Div([html.Strong(item["id"]), html.Span(" 📌" if item.get("pinned") else "")], className="managed-plot-heading"),
                 html.Div(body, className="managed-plot-body"),
-            ], className="managed-plot-card", key=item["id"]))
+                html.Div(className="plot-resize-handle", title="Resize plot", **{"aria-hidden": "true"}),
+            ], className="managed-plot-card", key=item["id"], **{"data-plot-id": item["id"]}))
         return cards if cards else [create_home_panel()]
 
     app.clientside_callback(
         """
-        function(addClicks) {
-            if (!addClicks) {
+        function(addClicks, sidebarClicks) {
+            if (!addClicks && !sidebarClicks) {
                 return [dash_clientside.no_update, dash_clientside.no_update];
             }
             const panel = document.getElementById("top-control-panel");
@@ -682,5 +683,6 @@ def register_callbacks(app, df_table, df_scatter):
         Output("control-panel-tabs", "value"),
         Output("top-control-panel", "className"),
         Input("add-plot-btn", "n_clicks", allow_optional=True),
+        Input("sidebar-add-plot", "n_clicks"),
         prevent_initial_call=True,
     )
